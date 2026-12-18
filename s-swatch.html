@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-intro="img/own/logo.png"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><meta name="color-scheme" content="only light">
+<title>B•fairy 美甲｜台中南區西川一路（色卡風格・示範網站）</title>
+<meta name="description" content="台中南區西川一路的美甲工作室。手部凝膠單色 800 元起、法式 1,000 元，像挑色卡一樣選款式和時段，先算好價格再預約。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* 色卡風格：美甲店本來就拿色卡給客人挑顏色，色塊取自店家作品照的真實像素。整頁做成一本色卡，每個手部款式是一張色卡，選了就把那張抽出來。
+   色塊只用從作品照取樣的六個顏色（PIL 讀原檔像素，取小區塊排序後的中間或亮部那一格，座標是原圖像素）：
+   淡綠   #B8BCAF  w1.webp (432,532) 半徑 10 的 80 百分位，淡綠杏仁甲
+   灰黑貓眼 #4E4E57 w5.webp (228,713) 半徑 6 的 80 百分位，貓眼甲身
+   銀     #B3B3B7  w7.webp (669,622) 半徑 8 的 80 百分位，鏡面甲身
+   裸粉   #D9B9B8  w8.webp (290,540) 半徑 4 的 80 百分位，裸色漸層甲的粉色段
+   珍珠白 #D1D6D4  w2.webp (257,767) 半徑 8 的 90 百分位，珍珠鏡面的亮面
+   淡藍   #B0CDEF  w9.webp (329,490) 半徑 3 的 80 百分位，淡藍法式邊
+   底色淺暖灰，主色（按鈕）用取樣來的灰黑貓眼。 */
+:root{--bg:#ECE9E4;--paper:#F8F6F2;--ink:#252328;--soft:#59554F;--line:#D5D0C8;--key:#4E4E57;--m:clamp(18px,4vw,56px);--e:cubic-bezier(.16,1,.3,1);
+  --c-solid:#B8BCAF;--c-cat:#4E4E57;--c-grad:#B3B3B7;--c-french:#D9B9B8;--c-art:#D1D6D4;--c-own:#B0CDEF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.85 "Noto Sans TC",system-ui,sans-serif;letter-spacing:.03em;text-autospace:normal}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--m)}
+.serif{font-family:"Noto Serif TC",serif;font-weight:600}
+.mono{font-family:"DM Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:4px;background:var(--key);color:var(--paper);text-decoration:none;border:0;cursor:pointer;font:700 16px "Noto Sans TC",sans-serif;letter-spacing:.06em;transition:transform .2s var(--e),opacity .2s}
+@media (hover:hover){.btn:hover{opacity:.88}}
+.btn:active{transform:scale(.98)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.tlink{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:6px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+header.wrap{display:flex;align-items:center;gap:32px;padding-top:16px;padding-bottom:16px}
+.brand{margin-right:auto;display:inline-flex;align-items:baseline;gap:12px;min-height:44px;align-items:center;text-decoration:none}
+.brand b{font:600 26px/1 "Noto Serif TC",serif;letter-spacing:.04em}
+.brand span{font-size:13px;color:var(--soft)}
+header nav{display:flex;gap:28px}
+header nav a{text-decoration:none;padding:10px 0;font-size:16px}
+@media (hover:hover){header nav a:hover{text-decoration:underline;text-underline-offset:8px}}
+
+/* 首屏：特大「色卡」兩個字墊底，六片取樣色像色卡本一樣從底下的打孔處攤開，壓在字上；右邊是深色貓眼作品照。
+   開場時色卡從收起的一疊打開，往下捲時攤得更開、大字往左淡出、照片微微推近。 */
+@property --deal{syntax:"<number>";inherits:true;initial-value:1}
+@property --spread{syntax:"<number>";inherits:true;initial-value:0}
+.hero{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:auto auto;column-gap:clamp(12px,2vw,28px);max-width:1440px;margin:0 auto;padding:clamp(8px,2vw,24px) var(--m) clamp(72px,9vw,128px);overflow:hidden}
+.mega{grid-column:1/10;grid-row:1;align-self:end;font:600 clamp(150px,21vw,320px)/.9 "Noto Serif TC",serif;letter-spacing:.02em;color:#D9D4CB;white-space:nowrap;pointer-events:none;user-select:none;margin-top:clamp(16px,3vw,40px)}
+.fanbox{grid-column:6/10;grid-row:1;align-self:end;position:relative;z-index:2}
+.fan{--w:clamp(60px,6.4vw,92px);position:relative;height:clamp(240px,23vw,340px)}
+.fan a{position:absolute;left:calc(50% - var(--w)/2);bottom:0;width:var(--w);height:100%;text-decoration:none;transform-origin:50% calc(100% - var(--w)/2);rotate:calc((var(--n) - 2.5)*(var(--deal)*9deg + var(--spread)*6deg))}
+.fan a:nth-child(1){--n:0}.fan a:nth-child(2){--n:1}.fan a:nth-child(3){--n:2}.fan a:nth-child(4){--n:3}.fan a:nth-child(5){--n:4}.fan a:nth-child(6){--n:5}
+.fan a[data-k=cat]{--t:#F2F0EC}
+.fan i{position:absolute;inset:0;background:var(--c);border-radius:4px;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 30px -18px rgba(37,35,40,.55)}
+.fan a::after{content:"";position:absolute;left:50%;bottom:calc(var(--w)/2 - 7px);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(37,35,40,.35)}
+.fan small{position:absolute;left:10px;top:14px;writing-mode:vertical-rl;font-size:14px;font-weight:500;letter-spacing:.12em;color:var(--t,var(--ink))}
+.fan i,.fan small{transition:translate .45s var(--e)}
+@media (hover:hover){.fan a:hover i,.fan a:hover small{translate:0 -12px}}
+.fan-note{font-size:14px;color:var(--soft);margin-top:14px;text-align:center}
+.hero .pic{grid-column:9/13;grid-row:1/3;margin-top:clamp(24px,4vw,64px);position:relative;z-index:1}
+.hero .ph{border-radius:2px;box-shadow:0 40px 80px -50px rgba(37,35,40,.6)}
+.hero .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%}
+.hero .txt{grid-column:1/6;grid-row:2;padding-top:clamp(36px,4vw,64px);position:relative;z-index:2}
+.where{font-size:15px;color:var(--soft)}
+h1{font-size:clamp(38px,4.4vw,64px);line-height:1.3;letter-spacing:.08em;margin-top:14px}
+.lead{margin-top:22px;max-width:27em}
+.hero .acts{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:32px}
+figcaption{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.6}
+@media (prefers-reduced-motion:no-preference){
+  .mega{animation:rise-big 1.2s var(--e) both}
+  .fan{animation:open 1.25s var(--e) both}
+  .hero .pic{animation:settle 1.3s var(--e) both}
+}
+@keyframes rise-big{from{opacity:0;transform:translateY(16%)}}
+@keyframes open{from{--deal:0}}
+@keyframes settle{from{opacity:0;translate:0 28px;scale:1.04}}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .hero{view-timeline:--hero block}
+    .mega{animation:rise-big 1.2s var(--e) both,drift linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 90%}
+    .fan{animation:open 1.25s var(--e) both,spread linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 90%}
+    .hero .pic{animation:settle 1.3s var(--e) both,push linear both;animation-timeline:auto,--hero;animation-range:normal,exit 0% exit 90%}
+  }
+}
+@keyframes drift{to{transform:translateX(-10vw);opacity:.2}}
+@keyframes spread{to{--spread:1}}
+@keyframes push{to{transform:translateY(-5%) scale(1.05)}}
+
+/* 色卡本：六張色卡可以抽，右邊是抽出來那張的預約卡 */
+.book{background:var(--paper);padding:clamp(72px,10vw,130px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.book .in{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(28px,5vw,72px);align-items:start}
+h2{font-size:clamp(30px,3.6vw,48px);line-height:1.3;letter-spacing:.07em}
+.book .intro{margin-top:16px;color:var(--soft);max-width:34em}
+fieldset{border:0;margin-top:52px;min-width:0}
+legend{display:flex;align-items:baseline;gap:14px;font:600 21px/1.4 "Noto Serif TC",serif;letter-spacing:.05em}
+legend .mono{font-size:14px;color:var(--soft);font-weight:400}
+.hint{font-size:15px;color:var(--soft);margin-top:4px}
+.opts{display:grid;gap:12px;margin-top:18px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer;margin:0}
+.opt:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:4px}
+/* 一張色卡：上面色塊（左上打孔，像串在色卡環上），下面款式和價格 */
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);padding-top:10px}
+.sw{display:flex;flex-direction:column;background:#FFFEFC;border-radius:6px;padding:8px 8px 16px;box-shadow:0 0 0 1px var(--line);transition:transform .5s var(--e),box-shadow .3s}
+.sw .chip{position:relative;display:block;aspect-ratio:4/3;background:var(--c);border-radius:3px;color:var(--t,var(--ink))}
+.sw .chip::before{content:"";position:absolute;left:12px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 2px rgba(37,35,40,.35)}
+.sw .chip .mono{position:absolute;left:12px;bottom:8px;font-size:13px}
+.sw .chip .pick{position:absolute;right:10px;top:8px;font-size:13px;font-weight:700;opacity:0;transform:translateY(4px);transition:opacity .3s var(--e),transform .3s var(--e)}
+.sw .meta{display:flex;flex-direction:column;padding:12px 6px 0}
+.sw .no{font-size:13px;color:var(--soft)}
+.sw b{font-size:18px;margin-top:2px}
+.sw .pr{font:500 26px/1.2 "DM Mono",monospace;font-variant-numeric:tabular-nums;margin-top:6px}
+.sw .pr small{font:500 14px "Noto Sans TC",sans-serif;margin-left:4px}
+.sw .sub{font-size:14px;color:var(--soft);line-height:1.6;margin-top:6px}
+@media (hover:hover){.sw:hover{transform:translateY(-4px)}}
+.sw:has(input:checked){transform:translateY(-14px) rotate(-1.2deg);box-shadow:0 0 0 2px var(--ink),0 26px 40px -24px rgba(37,35,40,.55)}
+.sw:has(input:checked) .pick{opacity:1;transform:none}
+/* 其他選項：像色卡本的分頁籤 */
+.tab{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:12px 16px;background:var(--bg);border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s var(--e)}
+.tab b{font-size:16px}
+.tab span{font-size:14px;color:var(--soft);line-height:1.6}
+.tab:active{transform:scale(.98)}
+@media (hover:hover){.tab:hover{box-shadow:inset 0 0 0 1px var(--ink)}}
+.tab:has(input:checked){background:var(--ink);color:var(--paper);box-shadow:none}
+.tab:has(input:checked) span{color:#D9D6D0}
+.tab:has(input:disabled){opacity:.45;cursor:not-allowed}
+.feet,.slots{grid-template-columns:1fr 1fr}
+.days{grid-template-columns:repeat(7,minmax(0,1fr))}
+.days .tab{align-items:center;font-weight:700;padding:10px 2px}
+
+.card{position:sticky;top:24px;background:#FFFEFC;border-radius:8px;padding:12px 12px 24px;box-shadow:0 0 0 1px var(--line),0 30px 50px -36px rgba(37,35,40,.45)}
+.big{position:relative;aspect-ratio:5/3;border-radius:4px;overflow:hidden;background:var(--bg)}
+.big i{position:absolute;inset:0;background:var(--c);opacity:0;transition:opacity .5s var(--e)}
+.big i.on{opacity:1}
+.big::before{content:"";position:absolute;z-index:1;left:14px;top:14px;width:16px;height:16px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 2px rgba(37,35,40,.35)}
+.big p{position:absolute;z-index:1;left:16px;bottom:12px;right:16px;display:flex;justify-content:space-between;font-size:14px;color:var(--ink);transition:color .3s}
+.big.dark p{color:#F2F0EC}
+.card .body{padding:18px 12px 0}
+.card h3{font:600 22px/1.4 "Noto Serif TC",serif;letter-spacing:.05em}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.card dt{color:var(--soft);font-size:15px}
+.card dd{font-weight:700}
+.card dd.empty{font-weight:400;color:var(--soft)}
+.card .sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:14px;border-top:1px solid var(--ink)}
+.card .sum b{font:500 46px/1 "DM Mono",monospace;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.card .sum b small{font:500 16px "Noto Sans TC",sans-serif;margin-left:4px;letter-spacing:.03em}
+.card .fine{font-size:14px;color:var(--soft);margin-top:10px;line-height:1.7}
+.card .acts{display:grid;gap:10px;margin-top:20px}
+.card .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card .row .btn{padding:0 10px;font-size:15px}
+
+/* 手機：選了之後，底部一條小合計，點了跳到預約卡 */
+.bar{display:none}
+@media (max-width:860px){
+  .bar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:5;min-height:60px;padding:8px var(--m) calc(8px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:0 -1px 0 var(--line),0 -12px 24px -18px rgba(37,35,40,.4);text-decoration:none;transform:translateY(110%);transition:transform .45s var(--e)}
+  .bar.show{transform:none}
+  .bar i{width:30px;height:40px;border-radius:3px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);flex:none}
+  .bar span{flex:1;min-width:0;font-size:14px;line-height:1.4;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar b{font:500 22px "DM Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bar b small{font:500 14px "Noto Sans TC",sans-serif;margin-left:3px}
+}
+
+/* 作品：每張照片下面貼一片它取出來的顏色 */
+.works{padding-top:clamp(72px,10vw,130px)}
+.works .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.works .head p{color:var(--soft);margin-top:12px;max-width:30em}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px) clamp(12px,1.6vw,22px);margin-top:40px}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+.gal figcaption{display:flex;gap:10px;align-items:flex-start}
+.gal figcaption i{flex:none;width:18px;height:24px;margin-top:2px;border-radius:2px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(37,35,40,.08)}
+.gal figcaption i.none{background:none;box-shadow:inset 0 0 0 1px var(--line)}
+
+/* 須知：像色卡背面的說明，一條一行 */
+.rules{padding-top:clamp(72px,10vw,130px)}
+.rules ol{list-style:none;margin-top:32px;border-top:1px solid var(--ink)}
+.rules li{display:grid;grid-template-columns:72px minmax(0,4fr) minmax(0,7fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rules li .mono{font-size:14px;color:var(--soft)}
+.rules li b{font:600 19px/1.5 "Noto Serif TC",serif;letter-spacing:.04em}
+.rules li p{color:var(--soft)}
+
+/* 地點：店家手繪地圖放大 */
+.visit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);padding-top:clamp(72px,10vw,130px);padding-bottom:clamp(72px,10vw,130px);align-items:start}
+.visit .txt>p{margin-top:16px}
+.visit dl{margin-top:26px;border-top:1px solid var(--ink)}
+.visit dl div{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.visit dt{color:var(--soft)}
+.visit .acts{display:flex;gap:24px;flex-wrap:wrap;align-items:center;margin-top:28px}
+.visit .pics{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr);gap:14px;align-items:end}
+.visit .pics img{width:100%;border-radius:2px}.visit .pics .ph{border-radius:2px}
+
+footer{border-top:1px solid var(--line);padding:30px var(--m) 60px;max-width:1280px;margin:0 auto;font-size:15px;color:var(--soft)}
+
+@media (max-width:1080px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){
+  header nav{display:none}
+  header.wrap{gap:12px}
+  .brand span{display:none}
+  header .btn{white-space:nowrap;padding:0 18px;min-height:46px}
+  .book .in,.visit{grid-template-columns:1fr}
+  .mega{grid-column:1/-1;margin-top:8px}
+  .mega{font-size:34vw}
+  .hero .pic{grid-column:7/13;grid-row:1;margin-top:4vw}
+  .fanbox{grid-column:1/-1;grid-row:3;margin-top:40px}
+  .fan{--w:62px;height:250px}
+  .fan a{rotate:calc((var(--n) - 2.5)*(var(--deal)*11deg + var(--spread)*5deg))}
+  .hero .txt{grid-column:1/-1;grid-row:2;padding-top:20px}
+  h1{margin-top:10px}
+  .card{position:static}
+  .days{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rules li{grid-template-columns:44px minmax(0,1fr);gap:4px 12px}
+  .rules li p{grid-column:2}
+  footer{padding-bottom:110px}
+}
+@media (max-width:420px){
+  .sw .pr{font-size:22px}
+  .sw .sub{display:none}
+  .card .sum b{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><style>@view-transition{navigation:auto}::view-transition-old(root){animation:.25s cubic-bezier(.4,0,1,1) both vt-out}::view-transition-new(root){animation:.45s cubic-bezier(.16,1,.3,1) both vt-in}@keyframes vt-out{to{opacity:0}}@keyframes vt-in{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}</style>
+</head><body>
+<header class="wrap">
+  <a class="brand" href="#top" aria-label="B•fairy 美甲，回到最上面"><b>B•fairy</b><span>Butterfly Fairy Nails</span></a>
+  <nav aria-label="主選單"><a href="#book">價目</a><a href="#works">作品</a><a href="#rules">預約須知</a><a href="#visit">怎麼來</a></nav>
+  <a class="btn" href="https://myfreetime.io/shop/Zu0nw" target="_blank" rel="noopener">線上預約</a>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <p class="mega" aria-hidden="true">色卡</p>
+  <div class="fanbox">
+    <div class="fan" id="fan"></div>
+    <p class="fan-note">點一片，直接帶你到那張色卡。</p>
+  </div>
+  <figure class="pic">
+    <div class="ph" data-par><img src="img/own/w6.webp" width="720" height="1280" alt="深色貓眼指甲，上面有銀色線條" fetchpriority="high"></div>
+    <figcaption>深色貓眼，上面拉出銀色線條。</figcaption>
+  </figure>
+  <div class="txt">
+    <p class="where">台中南區・西川一路 5 號 2 樓・週一到週六 10:00–23:00</p>
+    <h1 class="serif" id="h1" data-lines>先挑色卡，<br>再約時間。</h1>
+    <p class="lead">美甲店本來就拿色卡讓人挑顏色。這六片顏色，都是從店家自己的作品照取出來的，一片對一種款式。挑一片，價格和時段一起算好。</p>
+    <div class="acts"><a class="btn" href="https://myfreetime.io/shop/Zu0nw" target="_blank" rel="noopener">線上預約</a><a class="tlink" href="#book">先算價格</a></div>
+  </div>
+</section>
+
+<section class="book" id="book" aria-labelledby="bt">
+  <div class="wrap in">
+    <div>
+      <h2 id="bt" class="serif" data-lines>抽一張色卡</h2>
+      <p class="intro">每張色卡是一種手部款式，價格照店家在 FreeTime 預約頁公開的價目，都含保養和建構加厚。抽好再選日子，右邊的預約卡會算好合計。</p>
+      <fieldset>
+        <legend><span class="mono">01</span>手部款式</legend>
+        <p class="hint">選一張。色塊下面那串字，是它從照片取出來的顏色。</p>
+        <div class="opts cards" id="hand"></div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="mono">02</span>也要做足部嗎</legend>
+        <p class="hint">足部價格頁面沒有公開，到時候私訊確認，不算進合計。</p>
+        <div class="opts feet" id="foot"></div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="mono">03</span>想約星期幾</legend>
+        <p class="hint">週一到週六 10:00–23:00，週日只有上午。</p>
+        <div class="opts days" id="days"></div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="mono">04</span>大概幾點</legend>
+        <p class="hint">實際時間以店家回覆為準。</p>
+        <div class="opts slots" id="slots"></div>
+      </fieldset>
+    </div>
+    <aside class="card" id="card" aria-label="整理好的預約內容" aria-live="polite">
+      <div class="big" id="big"><p><span id="b-name">還沒抽色卡</span><span class="mono" id="b-code"></span></p></div>
+      <div class="body">
+        <h3>你抽出的色卡</h3>
+        <dl>
+          <dt>手部</dt><dd id="c-hand" class="empty">還沒選</dd>
+          <dt>足部</dt><dd id="c-foot" class="empty">不用</dd>
+          <dt>時間</dt><dd id="c-time" class="empty">還沒選</dd>
+        </dl>
+        <div class="sum"><span>參考價合計</span><b id="sum">0<small>元</small></b></div>
+        <p class="fine" id="fine">照公開價目計算。足部、卸甲另外確認。</p>
+        <div class="acts">
+          <a class="btn" href="https://myfreetime.io/shop/Zu0nw" target="_blank" rel="noopener">到 FreeTime 線上預約</a>
+          <div class="row"><button class="btn line" type="button" id="copy">複製內容</button><a class="btn line" href="https://ig.me/m/butterfly_fairy_nails" target="_blank" rel="noopener">私訊 IG</a></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap works" id="works" aria-labelledby="wt">
+  <div class="head"><div><h2 id="wt" class="serif" data-lines>顏色從這裡來</h2><p>店家的作品照。照片下面那一小片，就是上面色卡取色的地方。</p></div><a class="tlink" href="https://www.instagram.com/butterfly_fairy_nails/" target="_blank" rel="noopener">IG 看更多：butterfly_fairy_nails</a></div>
+  <div class="gal" data-zoom-group>
+    <figure><img src="img/own/w1.webp" width="1080" height="1080" alt="淡綠和奶白色交錯的長杏仁形凝膠指甲，放在白色緞布上" loading="lazy"><figcaption><i style="--c:var(--c-solid)"></i><span>淡綠奶白交錯</span></figcaption></figure>
+    <figure><img src="img/own/w2.webp" width="720" height="1280" alt="兩隻手勾小指，珍珠白鏡面指甲" loading="lazy" style="object-position:50% 52%"><figcaption><i style="--c:var(--c-art)"></i><span>珍珠白鏡面</span></figcaption></figure>
+    <figure><img src="img/own/w5.webp" width="720" height="1280" alt="灰黑色貓眼指甲" loading="lazy" style="object-position:50% 70%"><figcaption><i style="--c:var(--c-cat)"></i><span>灰黑貓眼</span></figcaption></figure>
+    <figure><img src="img/own/w7.webp" width="1080" height="1080" alt="銀色鏡面長杏仁形指甲，戴著銀戒指" loading="lazy"><figcaption><i style="--c:var(--c-grad)"></i><span>銀色鏡面</span></figcaption></figure>
+    <figure><img src="img/own/w8.webp" width="720" height="1280" alt="裸色指甲，指尖白色漸層" loading="lazy" style="object-position:50% 34%"><figcaption><i style="--c:var(--c-french)"></i><span>裸粉到白的漸層</span></figcaption></figure>
+    <figure><img src="img/own/w9.webp" width="720" height="1280" alt="淡藍色法式指甲" loading="lazy" style="object-position:50% 46%"><figcaption><i style="--c:var(--c-own)"></i><span>淡藍法式邊</span></figcaption></figure>
+    <figure><img src="img/own/w4.webp" width="720" height="1280" alt="裸粉色法式指甲，指尖白邊，放在白色緞布上" loading="lazy" style="object-position:50% 72%"><figcaption><i class="none"></i><span>裸粉法式，加蝴蝶結</span></figcaption></figure>
+    <figure><img src="img/own/w3.webp" width="720" height="1280" alt="裸色指甲，上面有銀色線條和小鑽" loading="lazy" style="object-position:50% 52%"><figcaption><i class="none"></i><span>裸色加銀線和小鑽</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap rules" id="rules" aria-labelledby="rt">
+  <h2 id="rt" class="serif" data-lines>約之前，先看這七條</h2>
+  <ol id="rl"></ol>
+</section>
+
+<section class="wrap visit" id="visit" aria-labelledby="vt">
+  <div class="txt">
+    <h2 id="vt" class="serif" data-lines>西川一路，<br>服飾店的二樓</h2>
+    <p>一樓是服飾店，美甲在二樓。到了先傳訊息再進去，進門說是美甲的客人就可以。</p>
+    <dl>
+      <div><dt>地址</dt><dd>台中市南區西川一路 5 號 2 樓</dd></div>
+      <div><dt>時間</dt><dd><span class="mono">週一到週六 10:00–23:00</span><br><span class="mono">週日 10:00–13:00</span></dd></div>
+      <div><dt>附近</dt><dd>7-11 雅典門市、大慶夜市、國立台灣美術館</dd></div>
+      <div><dt>停車</dt><dd>對面有機車停車格，也有汽車停車場。請不要停在店門口或騎樓。</dd></div>
+    </dl>
+    <div class="acts"><a class="btn" href="https://myfreetime.io/shop/Zu0nw" target="_blank" rel="noopener">線上預約</a><a class="tlink" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E4%B8%AD%E5%B8%82%E5%8D%97%E5%8D%80%E8%A5%BF%E5%B7%9D%E4%B8%80%E8%B7%AF5%E8%99%9F" target="_blank" rel="noopener">Google 地圖導航</a></div>
+  </div>
+  <div class="pics">
+    <figure><img src="img/own/map.webp" width="1080" height="1080" alt="店家自己畫的地圖：西川一路和三民西路口附近，7-11 雅典門市旁，靠近大慶夜市和國立台灣美術館" loading="lazy"><figcaption>店家自己畫的地圖，星星是工作室。</figcaption></figure>
+    <figure><div class="ph" data-par><img src="img/own/store.webp" width="720" height="1280" alt="一樓服飾店的門口，前面種著紫色的花，美甲工作室在二樓" loading="lazy"></div><figcaption>門口有紫色的花</figcaption></figure>
+  </div>
+</section>
+</main>
+
+<footer>提案用示範網站，非店家官方網站。價目、須知和照片取自 B•fairy 在 FreeTime 預約頁公開的資料。</footer>
+
+<a class="bar" id="bar" href="#card" aria-label="看預約卡"><i id="bar-c"></i><span id="bar-t">還沒選</span><b id="bar-s">0<small>元</small></b></a>
+
+<script src="menu.js"></script>
+<script src="switch.js"></script>
+<script src="lux.js"></script>
+<script>
+{
+  const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString();
+  // 每種手部款式對到一片取樣色（來源見最上面 CSS 註解）
+  const C={solid:['淡綠','B8BCAF'],cat:['灰黑貓眼','4E4E57',1],grad:['銀','B3B3B7'],french:['裸粉','D9B9B8'],art:['珍珠白','D1D6D4'],own:['淡藍','B0CDEF']};
+  $('fan').innerHTML=HAND.map(h=>`<a href="#book" data-k="${h.k}" style="--c:var(--c-${h.k})" aria-label="${C[h.k][0]}：${h.name} ${fmt(h.p)} 元"><i></i><small>${C[h.k][0]}</small></a>`).join('');
+  $('hand').innerHTML=HAND.map((h,i)=>`<label class="opt sw" style="--c:var(--c-${h.k})${C[h.k][2]?';--t:#F2F0EC':''}"><input type="radio" name="hand" value="${h.k}"><span class="chip"><span class="pick">已抽出</span><span class="mono">#${C[h.k][1]}</span></span><span class="meta"><span class="no"><span class="mono">No.0${i+1}</span>・${C[h.k][0]}</span><b>${h.name}</b><span class="pr">${fmt(h.p)}<small>元</small></span><span class="sub">${h.sub}</span></span></label>`).join('');
+  $('big').insertAdjacentHTML('afterbegin',HAND.map(h=>`<i data-k="${h.k}" style="--c:var(--c-${h.k})"></i>`).join(''));
+  $('foot').innerHTML=FOOT.map(f=>`<label class="opt tab"><input type="checkbox" name="foot" value="${f.k}"><b>${f.name}</b><span>${f.sub}・價格私訊確認</span></label>`).join('');
+  $('days').innerHTML=DAYS.map(d=>`<label class="opt tab"><input type="radio" name="day" value="${d}">${d}</label>`).join('');
+  const drawSlots=()=>{const sun=(document.querySelector('[name=day]:checked')||{}).value==='週日';
+    const cur=(document.querySelector('[name=slot]:checked')||{}).value;
+    $('slots').innerHTML=SLOTS.map(s=>{const off=sun&&s.k!=='am';return `<label class="opt tab"><input type="radio" name="slot" value="${s.k}"${off?' disabled':''}${!off&&cur===s.k?' checked':''}><b>${s.name}</b><span class="mono">${off?'週日沒有':s.t}</span></label>`}).join('')};
+  drawSlots();
+  $('rl').innerHTML=RULES.map((r,i)=>`<li><span class="mono">0${i+1}</span><b>${r[0]}</b><p>${r[1]}</p></li>`).join('');
+  const set=(id,t)=>{const e=$(id);e.textContent=t||e.dataset.empty;e.classList.toggle('empty',!t)};
+  $('c-hand').dataset.empty='還沒選';$('c-foot').dataset.empty='不用';$('c-time').dataset.empty='還沒選';
+  let text='';
+  const upd=()=>{
+    const h=HAND.find(x=>x.k===(document.querySelector('[name=hand]:checked')||{}).value);
+    const f=[...document.querySelectorAll('[name=foot]:checked')].map(i=>FOOT.find(x=>x.k===i.value).name);
+    const d=(document.querySelector('[name=day]:checked')||{}).value;
+    const s=SLOTS.find(x=>x.k===(document.querySelector('[name=slot]:checked')||{}).value);
+    const late=s&&s.k==='late';
+    const sum=(h?h.p:0)+(late&&h?NIGHT:0);
+    set('c-hand',h&&`${h.name}・${fmt(h.p)} 元`);
+    set('c-foot',f.join('、'));
+    set('c-time',(d||s)&&[d||'星期還沒選',s?s.name:'時段還沒選'].join(' '));
+    $('sum').innerHTML=`${fmt(sum)}<small>元</small>`;
+    $('fine').textContent=(late?'含 22:00 之後夜間加成 200 元。':'')+(f.length?'足部價格私訊確認，沒算進去。':'照公開價目計算。足部、卸甲另外確認。');
+    document.querySelectorAll('#big i').forEach(i=>i.classList.toggle('on',!!h&&i.dataset.k===h.k));
+    $('big').classList.toggle('dark',!!(h&&C[h.k][2]));
+    $('b-name').textContent=h?`${C[h.k][0]}・${h.name}`:'還沒抽色卡';
+    $('b-code').textContent=h?'#'+C[h.k][1]:'';
+    $('bar-c').style.background=h?`var(--c-${h.k})`:'';
+    $('bar-t').textContent=[h?h.name:'款式還沒選',f.length?'＋足部':'',d?d+(s?' '+s.name:''):''].filter(Boolean).join('・');
+    $('bar-s').innerHTML=`${fmt(sum)}<small>元</small>`;
+    picked=!!(h||f.length||d||s);showBar();
+    text=`B•fairy 預約：${h?h.name:'款式未定'}${f.length?'＋'+f.join('、'):''}，${d||'星期未定'} ${s?s.name:''}，參考價 ${fmt(sum)} 元`;
+  };
+  // 底部合計列：有選東西、而且預約卡不在畫面上時才出現
+  let picked=false,cardSeen=false;
+  const showBar=()=>$('bar').classList.toggle('show',picked&&!cardSeen);
+  new IntersectionObserver(es=>{cardSeen=es[0].isIntersecting;showBar()}).observe($('card'));
+  $('book').addEventListener('change',e=>{if(e.target.name==='day')drawSlots();upd()});
+  $('fan').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const r=document.querySelector(`[name=hand][value=${a.dataset.k}]`);r.checked=true;upd();
+    e.preventDefault();r.closest('.sw').scrollIntoView({block:'center'});r.focus({preventScroll:true})});
+  upd();
+  $('copy').addEventListener('click',e=>{navigator.clipboard&&navigator.clipboard.writeText(text).then(()=>{e.target.textContent='已複製';setTimeout(()=>e.target.textContent='複製內容',1500)})});
+}
+</script>
+</body></html>
